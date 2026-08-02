@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matrix Heart Animation ❤️</title>
+    <title>Matrix Birthday Heart 🎂</title>
     <style>
         * {
             margin: 0;
@@ -18,7 +18,7 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         canvas {
@@ -26,84 +26,85 @@
             position: absolute;
             top: 0;
             left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 1;
         }
 
-        /* الطبقة التي تحتوي على النصوص والقلب */
         .overlay {
             position: relative;
             z-index: 2;
             text-align: center;
-            color: #ff99dd;
-            text-shadow: 0 0 15px #ff007f, 0 0 25px #ff007f;
-            pointer-events: none;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        /* أنيميشن ظهور النصوص والعداد */
+        /* أنيميشن الكلمات */
         .text-step {
-            font-size: 5rem;
+            font-size: 4rem;
             font-weight: bold;
-            opacity: 0;
-            transform: scale(0.5);
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #ff99dd;
+            text-shadow: 0 0 15px #ff007f, 0 0 25px #ff007f;
+            display: none;
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.5);
             white-space: nowrap;
         }
 
         .text-step.active {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1.1);
+            display: block;
+            animation: popIn 0.5s ease-out forwards;
         }
 
-        /* شكل القلب النهائي */
-        .heart-container {
+        @keyframes popIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* كارت القلب النهائي */
+        .heart-box {
             display: none;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            position: relative;
+            z-index: 3;
             animation: pulse 1.2s infinite ease-in-out;
         }
 
-        .heart-shape {
-            width: 320px;
-            height: 290px;
-            position: relative;
-            background: rgba(255, 0, 128, 0.05);
-            border: 3px solid #ff007f;
-            box-shadow: 0 0 20px #ff007f, inset 0 0 20px #ff007f;
-            clip-path: path('M 160 280 C 160 280 10 190 10 90 A 75 75 0 0 1 160 50 A 75 75 0 0 1 310 90 C 310 190 160 280 160 280 Z');
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(2px);
+        .heart-card {
+            background: rgba(20, 5, 25, 0.85);
+            border: 2px solid #ff007f;
+            box-shadow: 0 0 25px #ff007f, inset 0 0 15px #ff007f;
+            border-radius: 30px;
+            padding: 30px 25px;
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .heart-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            display: block;
+            filter: drop-shadow(0 0 10px #ff007f);
         }
 
         .heart-text {
-            color: #fff;
-            font-size: 1.6rem;
+            color: #ffffff;
+            font-size: 1.8rem;
             font-weight: bold;
             text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
-            text-align: center;
-            padding: 20px;
             line-height: 1.4;
         }
 
         @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.08); }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
     </style>
 </head>
 <body>
 
-    <!-- الكانفاس الخاص بمطر الماتريكس الوردي -->
     <canvas id="matrixCanvas"></canvas>
 
-    <!-- النصوص التتابعية -->
     <div class="overlay">
         <div class="text-step" id="step1">3</div>
         <div class="text-step" id="step2">2</div>
@@ -112,33 +113,38 @@
         <div class="text-step" id="step5">Are</div>
         <div class="text-step" id="step6">My</div>
         <div class="text-step" id="step7">Love</div>
-        
-        <!-- القلب النهائي بالنص المعدل -->
-        <div class="heart-container" id="heartBox">
-            <div class="heart-shape">
-                <div class="heart-text">Happy Birthday<br>Malak 🎂✨</div>
+
+        <div class="heart-box" id="heartBox">
+            <div class="heart-card">
+                <span class="heart-icon">💖</span>
+                <div class="heart-text">
+                    Happy Birthday<br>Malak 🎂✨
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // --- 1. كود أمطار الماتريكس (Matrix Rain) ---
+        // --- 1. كود أمطار الماتريكس الوردي ---
         const canvas = document.getElementById('matrixCanvas');
         const ctx = canvas.getContext('2d');
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
 
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ♥★✨';
         const fontSize = 16;
-        const columns = Math.floor(canvas.width / fontSize);
-        const drops = Array(columns).fill(1);
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = Array(columns).fill(1);
 
         function drawMatrix() {
-            ctx.fillStyle = 'rgba(5, 2, 10, 0.1)';
+            ctx.fillStyle = 'rgba(5, 2, 10, 0.15)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#ff1a8c'; // لون نيون وردي
+            ctx.fillStyle = '#ff1a8c';
             ctx.font = fontSize + 'px monospace';
 
             for (let i = 0; i < drops.length; i++) {
@@ -152,48 +158,37 @@
             }
         }
 
-        setInterval(drawMatrix, 33);
+        setInterval(drawMatrix, 35);
 
         window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            resizeCanvas();
+            columns = Math.floor(canvas.width / fontSize);
+            drops = Array(columns).fill(1);
         });
 
-        // --- 2. كود التوقيت والتحكم بالكلمات ---
-        const steps = [
-            { id: 'step1', duration: 100 },
-            { id: 'step2', duration: 100 },
-            { id: 'step3', duration: 100 },
-            { id: 'step4', duration: 80 },
-            { id: 'step5', duration: 80 },
-            { id: 'step6', duration: 80 },
-            { id: 'step7', duration: 120 }
-        ];
+        // --- 2. كود تتابع الكلمات والأرقام ---
+        const steps = ['step1', 'step2', 'step3', 'step4', 'step5', 'step6', 'step7'];
+        let current = 0;
 
-        let currentStep = 0;
-
-        function showNextStep() {
-            if (currentStep > 0) {
-                const prev = document.getElementById(steps[currentStep - 1].id);
-                if (prev) prev.classList.remove('active');
-            }
-
-            if (currentStep < steps.length) {
-                const current = document.getElementById(steps[currentStep].id);
-                if (current) current.classList.add('active');
-                
-                setTimeout(() => {
-                    currentStep++;
-                    showNextStep();
-                }, steps[currentStep].duration);
+        function runAnimation() {
+            if (current < steps.length) {
+                // إخفاء العنصر السابق
+                if (current > 0) {
+                    document.getElementById(steps[current - 1]).classList.remove('active');
+                }
+                // إظهار العنصر الحالي
+                document.getElementById(steps[current]).classList.add('active');
+                current++;
+                setTimeout(runAnimation, 900);
             } else {
-                // إظهار القلب في النهاية
+                // إخفاء آخر كلمة وإظهار الرسالة النهائية
+                document.getElementById(steps[steps.length - 1]).classList.remove('active');
                 document.getElementById('heartBox').style.display = 'block';
             }
         }
 
-        // بدء الأنيميشن بعد ثانية واحدة
-        setTimeout(showNextStep, 100);
+        // بدء التشغيل بعد ثانية واحدة
+        setTimeout(runAnimation, 1000);
     </script>
 </body>
-  </html>
+</html>
