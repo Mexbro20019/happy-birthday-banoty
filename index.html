@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Heart Animation ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #05020a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* الطبقة التي تحتوي على النصوص والقلب */
+        .overlay {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #ff99dd;
+            text-shadow: 0 0 15px #ff007f, 0 0 25px #ff007f;
+            pointer-events: none;
+        }
+
+        /* أنيميشن ظهور النصوص والعداد */
+        .text-step {
+            font-size: 5rem;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            white-space: nowrap;
+        }
+
+        .text-step.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* شكل القلب النهائي */
+        .heart-container {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 1.2s infinite ease-in-out;
+        }
+
+        .heart-shape {
+            width: 320px;
+            height: 290px;
+            position: relative;
+            background: rgba(255, 0, 128, 0.05);
+            border: 3px solid #ff007f;
+            box-shadow: 0 0 20px #ff007f, inset 0 0 20px #ff007f;
+            clip-path: path('M 160 280 C 160 280 10 190 10 90 A 75 75 0 0 1 160 50 A 75 75 0 0 1 310 90 C 310 190 160 280 160 280 Z');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .heart-text {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+            text-align: center;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الكانفاس الخاص بمطر الماتريكس الوردي -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- النصوص التتابعية -->
+    <div class="overlay">
+        <div class="text-step" id="step1">3</div>
+        <div class="text-step" id="step2">2</div>
+        <div class="text-step" id="step3">1</div>
+        <div class="text-step" id="step4">You</div>
+        <div class="text-step" id="step5">Are</div>
+        <div class="text-step" id="step6">My</div>
+        <div class="text-step" id="step7">Love</div>
+        
+        <!-- القلب النهائي بالنص المعدل -->
+        <div class="heart-container" id="heartBox">
+            <div class="heart-shape">
+                <div class="heart-text">Happy Birthday<br>Malak 🎂✨</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. كود أمطار الماتريكس (Matrix Rain) ---
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 2, 10, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ff1a8c'; // لون نيون وردي
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // --- 2. كود التوقيت والتحكم بالكلمات ---
+        const steps = [
+            { id: 'step1', duration: 1000 },
+            { id: 'step2', duration: 1000 },
+            { id: 'step3', duration: 1000 },
+            { id: 'step4', duration: 800 },
+            { id: 'step5', duration: 800 },
+            { id: 'step6', duration: 800 },
+            { id: 'step7', duration: 1200 }
+        ];
+
+        let currentStep = 0;
+
+        function showNextStep() {
+            if (currentStep > 0) {
+                const prev = document.getElementById(steps[currentStep - 1].id);
+                if (prev) prev.classList.remove('active');
+            }
+
+            if (currentStep < steps.length) {
+                const current = document.getElementById(steps[currentStep].id);
+                if (current) current.classList.add('active');
+                
+                setTimeout(() => {
+                    currentStep++;
+                    showNextStep();
+                }, steps[currentStep].duration);
+            } else {
+                // إظهار القلب في النهاية
+                document.getElementById('heartBox').style.display = 'block';
+            }
+        }
+
+        // بدء الأنيميشن بعد ثانية واحدة
+        setTimeout(showNextStep, 1000);
+    </script>
+</body>
+  </html>
